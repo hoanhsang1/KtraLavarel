@@ -193,7 +193,7 @@
             <label for="category">Danh mục <span class="required">*</span></label>
             <select id="category" name="category">
                 <option value="">-- Chọn danh mục --</option>
-                @foreach(['Hoa quả', 'Thực phẩm khô', 'Rau hữu cơ', 'Sản phẩm nổi bật'] as $cat)
+                @foreach(['Hoa quả', 'Thực phẩm hữu cơ', 'Thực phẩm khô', 'Sản phẩm nổi bật'] as $cat)
                     <option value="{{ $cat }}" {{ old('category', $food->category) == $cat ? 'selected' : '' }}>{{ $cat }}</option>
                 @endforeach
             </select>
@@ -234,7 +234,7 @@
             <label for="image">Hình ảnh (để trống nếu không thay đổi)</label>
             @if($food->image)
                 <div class="current-image">
-                    <img src="{{ $food->image }}" alt="{{ $food->name }}">
+                    <img src="{{ asset($food->image) }}" alt="{{ $food->name }}">
                     <p>Ảnh hiện tại</p>
                 </div>
             @endif

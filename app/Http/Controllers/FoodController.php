@@ -18,6 +18,15 @@ class FoodController extends Controller
     }
 
     /**
+     * Display foods by category
+     */
+    public function byCategory($category)
+    {
+        $foods = Food::where('category', $category)->get();
+        return view('foods.category', compact('category', 'foods'));
+    }
+
+    /**
      * Show the form for creating a new resource.
      */
     public function create()

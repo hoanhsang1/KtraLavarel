@@ -216,7 +216,7 @@
         {{-- LEFT: Fixed-size image + nutrition --}}
         <div class="detail-image-col">
             <div class="detail-img-box">
-                <img src="{{ $food->image }}" alt="{{ $food->name }}">
+                <img src="{{ asset($food->image) }}" alt="{{ $food->name }}" onerror="this.src='https://via.placeholder.com/440x380?text=No+Image'">
             </div>
 
             {{-- Nutrition labels --}}

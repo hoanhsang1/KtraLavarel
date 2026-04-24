@@ -188,7 +188,7 @@
             <label for="category">Danh mục <span class="required">*</span></label>
             <select id="category" name="category">
                 <option value="">-- Chọn danh mục --</option>
-                @foreach(['Hoa quả', 'Thực phẩm khô', 'Rau hữu cơ', 'Sản phẩm nổi bật'] as $cat)
+                @foreach(['Hoa quả', 'Thực phẩm hữu cơ', 'Thực phẩm khô', 'Sản phẩm nổi bật'] as $cat)
                     <option value="{{ $cat }}" {{ old('category') == $cat ? 'selected' : '' }}>{{ $cat }}</option>
                 @endforeach
             </select>

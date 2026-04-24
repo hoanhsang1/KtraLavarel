@@ -165,22 +165,56 @@
     {{-- Category Tabs --}}
     <div class="category-tabs" id="categoryTabs">
         @php
-            $categories = ['Hoa quả', 'Thực phẩm khô', 'Rau hữu cơ', 'Sản phẩm nổi bật'];
+            $categories = ['Hoa quả', 'Thực phẩm hữu cơ', 'Thực phẩm khô', 'Sản phẩm nổi bật'];
         @endphp
-        @foreach($categories as $i => $cat)
-            <a href="#" data-category="{{ $cat }}" class="{{ $i === 0 ? 'active' : '' }}">{{ $cat }}</a>
+        <a href="#" data-category="all" class="active">TẤT CẢ</a>
+        @foreach($categories as $cat)
+            <a href="{{ route('foods.category', $cat) }}" data-category="{{ $cat }}">{{ $cat }}</a>
         @endforeach
     </div>
 
     {{-- Category Sections --}}
-    @foreach($categories as $i => $cat)
-        <section class="category-section {{ $i === 0 ? 'active' : '' }}" data-category="{{ $cat }}">
+    {{-- All Products Section --}}
+    <section class="category-section active" data-category="all">
+        @if($foodsByCategory->sum(fn($items) => $items->count()))
+            <div class="product-grid">
+                @foreach($foodsByCategory as $categoryFoods)
+                    @foreach($categoryFoods as $idx => $food)
+                        <div class="product-card">
+                            <div class="card-img-wrap">
+                                <img src="{{ asset($food->image) }}" alt="{{ $food->name }}" onerror="this.src='https://via.placeholder.com/400x400?text=No+Image'">
+                            </div>
+                            <div class="card-body">
+                                <div class="card-name">{{ $food->name }}</div>
+                                <div class="card-price">
+                                    <span class="current">{{ number_format($food->price) }}<sup>đ</sup></span>
+                                    @if($food->old_price)
+                                        <span class="old">{{ number_format($food->old_price) }}<sup>đ</sup></span>
+                                    @endif
+                                </div>
+                                <a href="{{ route('foods.show', $food->id) }}" class="btn-detail">Chi tiết</a>
+                            </div>
+                        </div>
+                    @endforeach
+                @endforeach
+            </div>
+        @else
+            <div class="empty-state">
+                <i class="fa-solid fa-box-open"></i>
+                <p>Chưa có sản phẩm nào.</p>
+            </div>
+        @endif
+    </section>
+
+    {{-- Individual Category Sections --}}
+    @foreach($categories as $cat)
+        <section class="category-section" data-category="{{ $cat }}">
             @if(isset($foodsByCategory[$cat]) && $foodsByCategory[$cat]->count())
                 <div class="product-grid">
                     @foreach($foodsByCategory[$cat] as $idx => $food)
                         <div class="product-card {{ $idx === 0 ? 'featured' : '' }}">
                             <div class="card-img-wrap">
-                                <img src="{{ $food->image }}" alt="{{ $food->name }}">
+                                <img src="{{ asset($food->image) }}" alt="{{ $food->name }}" onerror="this.src='https://via.placeholder.com/400x400?text=No+Image'">
                             </div>
                             <div class="card-body">
                                 <div class="card-name">{{ $food->name }}</div>
